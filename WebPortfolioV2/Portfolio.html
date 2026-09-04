@@ -70,6 +70,62 @@
             </div>
         </section>
 
+        <!-- SECTION 1.5: GALLERY -->
+        <section class="gallery-section">
+            <h2>Personal Highlights</h2>
+            <div class="gallery" id="highlightsGallery">
+                <div class="gallery-viewport">
+                    <div class="gallery-slides">
+                        <div class="gallery-slide active" data-ratio="1920 / 1081">
+                            <img src="PhotosAndVideos/Capital-Pic.PNG" alt="Presenting research at the Louisiana State Capitol">
+                        </div>
+                        <div class="gallery-slide crop-fit" data-ratio="9 / 8">
+                            <img src="PhotosAndVideos/SmallSat-pic.jpeg" alt="At the AIAA/USU Small Satellite Conference">
+                        </div>
+                        <div class="gallery-slide" data-ratio="1600 / 1065">
+                            <img src="PhotosAndVideos/URC-Pic.JPG" alt="Presenting ESG-Grid at UL Lafayette's Undergraduate Research Conference">
+                        </div>
+                        <div class="gallery-slide" data-ratio="3 / 2">
+                            <img src="PhotosAndVideos/URC-Award1.png" alt="URC award for ESG-Grid, 2nd place">
+                        </div>
+                        <div class="gallery-slide" data-ratio="3 / 2">
+                            <img src="PhotosAndVideos/URC-Award2.png" alt="URC award for ESG-Grid, 4th place">
+                        </div>
+                    </div>
+
+                    <button class="gallery-arrow prev" aria-label="Previous photo">&#10094;</button>
+                    <button class="gallery-arrow next" aria-label="Next photo">&#10095;</button>
+                </div>
+
+                <div class="gallery-dots"></div>
+
+                <div class="gallery-caption-box">
+                    <p class="gallery-caption active">
+                        Posters at the Capitol &mdash; Spring 2026. Representing UL Lafayette's College of
+                        Engineering at the Louisiana State Capitol, hosted by the Louisiana Undergraduate
+                        Research Association (LaURA), presenting research on CAPE-Twiggs, CAPE-4, and
+                        ESG-Grid to state legislators &mdash; advocacy that helped secure $250,000 in
+                        funding for the program.
+                    </p>
+                    <p class="gallery-caption">
+                        AIAA/Utah State University Small Satellite Conference &mdash; Summer 2024. Attended
+                        the world's largest conference dedicated to small satellites in Logan, UT, picking
+                        up new knowledge and contacts that continue to support CAPE.
+                    </p>
+                    <p class="gallery-caption">
+                        UL Lafayette Undergraduate Research Conference (URC) &mdash; Spring 2026. Gave a
+                        live demo of ESG-Grid, including the hardware and the web dashboard.
+                    </p>
+                    <p class="gallery-caption">
+                        2nd place award at URC &mdash; one of two awards ESG-Grid earned out of 4
+                        competition categories, sponsored in part by CGI.
+                    </p>
+                    <p class="gallery-caption">4th place award at URC &mdash; one of two awards ESG-Grid earned out of 4
+                        competition categories, sponsored in part by CGI.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- SECTION 2: PROJECTS -->
         <section class="projects-section">
             <h2>Personal Projects:</h2>
@@ -208,4 +264,114 @@
             document.getElementById(tab.dataset.target).classList.add('active');
         });
     });
+
+    // GALLERY: auto-rotating carousel with arrows, dots, a caption box, and
+    // a per-image gradient backdrop (computed from each photo's own colors)
+    (function () {
+        const gallery = document.getElementById('highlightsGallery');
+        if (!gallery) return;
+
+        const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
+        const captions = Array.from(gallery.querySelectorAll('.gallery-caption'));
+        const slidesBox = gallery.querySelector('.gallery-slides');
+        const dotsWrapper = gallery.querySelector('.gallery-dots');
+        const prevBtn = gallery.querySelector('.gallery-arrow.prev');
+        const nextBtn = gallery.querySelector('.gallery-arrow.next');
+        const intervalMs = 3000;
+        const pauseMs = 5000;
+        let current = slides.findIndex(s => s.classList.contains('active'));
+        if (current < 0) current = 0;
+        let timer = null;
+        let resumeTimeout = null;
+
+        // each slide carries its own photo's native aspect ratio, so the
+        // frame reshapes to match whichever image is active
+        function applyRatio(index) {
+            slidesBox.style.setProperty('--slide-ratio', slides[index].dataset.ratio || '3 / 2');
+        }
+        applyRatio(current);
+
+        slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'dot' + (i === current ? ' active' : '');
+            dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+            dot.addEventListener('click', () => { goTo(i); pauseThenResume(); });
+            dotsWrapper.appendChild(dot);
+        });
+        const dots = Array.from(dotsWrapper.children);
+
+        function goTo(index) {
+            slides[current].classList.remove('active');
+            captions[current].classList.remove('active');
+            dots[current].classList.remove('active');
+            current = (index + slides.length) % slides.length;
+            slides[current].classList.add('active');
+            captions[current].classList.add('active');
+            dots[current].classList.add('active');
+            applyRatio(current);
+        }
+
+        function next() { goTo(current + 1); }
+        function prev() { goTo(current - 1); }
+
+        function startAutoRotate() {
+            stopAutoRotate();
+            timer = setInterval(next, intervalMs);
+        }
+        function stopAutoRotate() {
+            if (timer) clearInterval(timer);
+            timer = null;
+            if (resumeTimeout) clearTimeout(resumeTimeout);
+            resumeTimeout = null;
+        }
+        // any manual interaction (arrows, dots, clicking the photo) pauses
+        // the rotation for a few seconds before it picks back up
+        function pauseThenResume() {
+            stopAutoRotate();
+            resumeTimeout = setTimeout(startAutoRotate, pauseMs);
+        }
+
+        nextBtn.addEventListener('click', () => { next(); pauseThenResume(); });
+        prevBtn.addEventListener('click', () => { prev(); pauseThenResume(); });
+        slidesBox.addEventListener('click', pauseThenResume);
+
+        startAutoRotate();
+
+        // Sample each photo's own pixels to build a matching radial gradient,
+        // so the letterbox space around a "contain"-fit image blends with it
+        // instead of showing flat black. Falls back to the CSS default
+        // gradient if the canvas can't be read (e.g. opened via file://).
+        function averageColor(img) {
+            try {
+                const size = 24;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, size, size);
+                const data = ctx.getImageData(0, 0, size, size).data;
+                let r = 0, g = 0, b = 0, count = 0;
+                for (let i = 0; i < data.length; i += 4) {
+                    r += data[i]; g += data[i + 1]; b += data[i + 2]; count++;
+                }
+                return { r: Math.round(r / count), g: Math.round(g / count), b: Math.round(b / count) };
+            } catch (e) {
+                return null; // canvas tainted (cross-origin / local file), skip
+            }
+        }
+
+        function applyGradient(img) {
+            const c = averageColor(img);
+            if (!c) return;
+            const light = `rgba(${c.r}, ${c.g}, ${c.b}, 0.9)`;
+            const dark = `rgba(${Math.round(c.r * 0.3)}, ${Math.round(c.g * 0.3)}, ${Math.round(c.b * 0.3)}, 1)`;
+            img.style.background = `radial-gradient(circle, ${light}, ${dark} 85%)`;
+        }
+
+        slides.forEach(slide => {
+            const img = slide.querySelector('img');
+            if (img.complete) applyGradient(img);
+            else img.addEventListener('load', () => applyGradient(img));
+        });
+    })();
 </script>

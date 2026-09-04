@@ -149,6 +149,146 @@ nav .right img {
     color: var(--light-link-color);
 }
 
+/* SECTION 1.5: GALLERY */
+.gallery-section {
+    padding-top: 50px;
+    text-align: center;
+    margin: auto;
+    width: 100%;
+}
+
+.gallery-section h2 {
+    padding: 10px;
+}
+
+.gallery {
+    width: min(700px, 90%);
+    margin: 15px auto 0;
+}
+
+.gallery-viewport {
+    position: relative;
+}
+
+.gallery-slides {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--slide-ratio, 3 / 2);
+    border-radius: 10px;
+    border: 3px solid var(--light-link-color);
+    overflow: hidden;
+    transition: aspect-ratio .35s ease;
+    cursor: pointer;
+}
+
+.gallery-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s ease;
+}
+
+.gallery-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* image sits over a gradient "backdrop" so any letterbox space around a
+   contained image is filled with a soft glow instead of flat black; the
+   gradient's colors are set dynamically per-image via JS (average color
+   of that photo). This fallback is used until/unless that JS runs. */
+.gallery-slide img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: radial-gradient(circle, #3a3a3a, #111 85%);
+    transition: background .5s ease;
+}
+
+/* this photo's frame is shorter than its native ratio (cropped to 2/3
+   height), so it fills/crops instead of letterboxing */
+.gallery-slide.crop-fit img {
+    object-fit: cover;
+}
+
+.gallery-caption-box {
+    display: grid;
+    width: 100%;
+    margin: 15px auto 0;
+    padding: 14px 18px;
+}
+
+.gallery-caption-box .gallery-caption {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    color: var(--light-text-color);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s ease;
+}
+
+.gallery-caption-box .gallery-caption.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dark .gallery-caption-box .gallery-caption { color: var(--dark-text-color); }
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(34, 34, 34, .5);
+    color: #f2f2f2;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.gallery-arrow:hover { background: var(--light-link-color); }
+.gallery-arrow.prev { left: 10px; }
+.gallery-arrow.next { right: 10px; }
+
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.gallery-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--light-link-color);
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.gallery-dots .dot.active { background: var(--light-link-color); }
+
+.dark .gallery-slides { border-color: var(--dark-link-color); }
+.dark .gallery-arrow:hover { background: var(--dark-link-color); }
+.dark .gallery-dots .dot { border-color: var(--dark-link-color); }
+.dark .gallery-dots .dot.active { background: var(--dark-link-color); }
+
+@media (max-width: 650px) {
+    .gallery-slides { height: 280px; }
+    .gallery-caption { font-size: 12px; }
+}
+
 /* SECTION 2: PROJECTS */
 .projects-section {
     padding-top: 50px;
