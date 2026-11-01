@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point Nemo</title>
+<meta name="description" content="Point Nemo builds air-droppable, wave- and solar-powered ground stations that close the ocean coverage gap for LEO satellites, ships and subsea users.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --ink: #0b1b2b;
+    --muted: #4b5d70;
+    --line: #d8e0e8;
+    --accent: #0a7ea4;
+    --accent-ink: #ffffff;
+    --hero-bg: #061a2b;
+    --hero-ink: #e8f3fa;
+    --hero-muted: #9fb8cc;
+    --wave: #0f3550;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #07131f;
+      --surface: #0c1d2e;
+      --ink: #e6eef5;
+      --muted: #9ab0c3;
+      --line: #1d3448;
+      --accent: #38bdf8;
+      --accent-ink: #04121e;
+      --hero-bg: #030c15;
+      --wave: #0b2a42;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #07131f;
+    --surface: #0c1d2e;
+    --ink: #e6eef5;
+    --muted: #9ab0c3;
+    --line: #1d3448;
+    --accent: #38bdf8;
+    --accent-ink: #04121e;
+    --hero-bg: #030c15;
+    --wave: #0b2a42;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--hero-bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--hero-ink); text-decoration: none; font-weight: 700; letter-spacing: 0.02em; }
+  .brand svg { width: 26px; height: 26px; }
+  .links { display: flex; gap: 24px; align-items: center; }
+  .links a { color: var(--hero-muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .links a:hover { color: var(--hero-ink); }
+  .theme-btn {
+    background: none; border: 1px solid rgba(255,255,255,0.15); color: var(--hero-muted);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px;
+  }
+  @media (max-width: 720px) { .links a:not(.cta-link) { display: none; } }
+
+  /* hero */
+  header.hero {
+    background: radial-gradient(1200px 500px at 70% 0%, #0d3a5c 0%, transparent 60%), var(--hero-bg);
+    color: var(--hero-ink);
+    padding: 96px 0 0;
+    overflow: hidden;
+  }
+  .eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hero-muted); }
+  h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; margin: 16px 0 20px; letter-spacing: -0.02em; max-width: 14ch; }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--hero-muted); max-width: 60ch; margin: 0 0 32px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 15px;
+  }
+  .btn.primary { background: #38bdf8; color: #04121e; }
+  .btn.ghost { border: 1px solid rgba(255,255,255,0.2); color: var(--hero-ink); }
+  .coords { margin-top: 56px; display: flex; gap: 32px; flex-wrap: wrap; color: var(--hero-muted); font-size: 13px; }
+  .coords b { display: block; color: var(--hero-ink); font-size: 22px; font-weight: 600; }
+  .waves { display: block; width: 100%; height: 80px; margin-top: 48px; }
+
+  /* sections */
+  section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.015em; }
+  .section-lede { color: var(--muted); max-width: 64ch; font-size: 18px; margin: 0 0 40px; }
+  .label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .stat { font-size: 34px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 10px; }
+
+  /* diagram */
+  .diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; overflow: hidden; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .diagram text { font-family: Inter, sans-serif; }
+  .d-box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .d-main { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); stroke: var(--accent); stroke-width: 2; }
+  .d-name { fill: var(--ink); font-size: 15px; font-weight: 600; }
+  .d-sub { fill: var(--muted); font-size: 12.5px; }
+  .d-edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .d-water { fill: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .d-sea { stroke: var(--accent); stroke-width: 1.5; fill: none; stroke-dasharray: 6 6; }
+  .d-note { fill: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; }
+
+  /* spec table */
+  .spec { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .spec th, .spec td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+  .spec th { width: 34%; color: var(--muted); font-weight: 500; }
+  .spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
+  .two { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+
+  /* roadmap */
+  .road { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: phase; }
+  .phase { position: relative; padding: 24px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+  .phase.now { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .phase .when { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .phase h3 { margin: 6px 0 10px; font-size: 18px; }
+  .phase ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .phase .gate { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+  .phase .gate b { color: var(--ink); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .pill { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 13.5px; color: var(--muted); background: var(--surface); }
+
+  /* contact */
+  .contact { background: var(--hero-bg); color: var(--hero-ink); border-bottom: 0; }
+  .contact .section-lede { color: var(--hero-muted); }
+  .contact .label { color: #38bdf8; }
+  footer { background: var(--hero-bg); color: var(--hero-muted); font-size: 13px; padding: 24px 0 40px; border-top: 1px solid rgba(255,255,255,0.06); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--hero-muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Point Nemo home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        <path d="M5 19c3.5-3 7.5-3 11 0s7.5 3 11 0" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="11" r="2.6" fill="#38bdf8"/>
+      </svg>
+      POINT NEMO
+    </a>
+    <div class="links">
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#node">The node</a>
+      <a href="#roadmap">Roadmap</a>
+      <a class="cta-link" href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow mono">48°52.6′S 123°23.6′W · the most remote point in the ocean</div>
+    <h1>Ground stations where there is no ground.</h1>
+    <p class="lede">Point Nemo is building air-droppable, wave- and solar-powered buoys that act as ground stations for LEO satellites over open ocean, and as relays for ships and subsea users, closing the coverage gap that covers most of the planet.</p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">Partner with us</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+    <div class="coords">
+      <div><b>~71%</b>of Earth is ocean, with almost no ground stations</div>
+      <div><b>UHF / VHF</b>first bands: commanding, telemetry, acks</div>
+      <div><b>NDAA §889</b>compliant bill of materials by design</div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 C 180 10, 360 70, 540 40 S 900 10, 1080 40 S 1350 70, 1440 40 V80 H0 Z" fill="var(--wave)"/>
+    <path d="M0 56 C 200 30, 400 80, 600 56 S 1000 30, 1200 56 S 1380 76, 1440 60 V80 H0 Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<main>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="label">The problem</div>
+    <h2>Satellites go dark over the ocean.</h2>
+    <p class="section-lede">Ground stations sit on land. A LEO satellite spends most of each orbit over water, out of contact. Operators wait for the next land pass to send a command or pull telemetry, and the stations they do reach are oversubscribed.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="stat">Gaps</div>
+        <h3>Blackout zones</h3>
+        <p>Long stretches of every orbit with no uplink. Anomalies discovered late, commands delayed by hours.</p>
+      </div>
+      <div class="card">
+        <div class="stat">Queues</div>
+        <h3>Ground-station bottleneck</h3>
+        <p>Thousands of new satellites compete for the same land-based antennas and pass windows.</p>
+      </div>
+      <div class="card">
+        <div class="stat">Cost</div>
+        <h3>Ships and boats are expensive</h3>
+        <p>Putting infrastructure at sea usually means vessel time. We deploy from the air instead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="label">How it works</div>
+    <h2>A mesh of floating ground stations.</h2>
+    <p class="section-lede">Each Nemo node talks to satellites overhead and to its neighbours over the surface. RF stays above the waterline; links below the surface use acoustics. A gateway node carries traffic to land.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1000 440" role="img" aria-label="Satellite links to a Nemo node, which meshes to a gateway that backhauls to land by satellite, or later by seafloor cable">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+          </marker>
+        </defs>
+        <rect class="d-water" x="0" y="250" width="1000" height="190"/>
+        <path class="d-sea" d="M0 250 C 125 236, 250 264, 375 250 S 625 236, 750 250 S 925 264, 1000 250"/>
+        <text class="d-note" x="16" y="272">SEA SURFACE</text>
+
+        <!-- satellite -->
+        <rect class="d-box" x="40" y="24" width="190" height="72" rx="10"/>
+        <text class="d-name" x="135" y="54" text-anchor="middle">LEO satellite</text>
+        <text class="d-sub" x="135" y="76" text-anchor="middle">UHF / VHF TT&amp;C</text>
+
+        <!-- nodes on the surface -->
+        <rect class="d-main" x="40" y="168" width="190" height="72" rx="10"/>
+        <text class="d-name" x="135" y="198" text-anchor="middle">Nemo node</text>
+        <text class="d-sub" x="135" y="220" text-anchor="middle">SDR · edge AI · solar + wave</text>
+
+        <rect class="d-box" x="290" y="168" width="190" height="72" rx="10"/>
+        <text class="d-name" x="385" y="198" text-anchor="middle">Peer node</text>
+        <text class="d-sub" x="385" y="220" text-anchor="middle">surface RF mesh</text>
+
+        <rect class="d-box" x="540" y="168" width="190" height="72" rx="10"/>
+        <text class="d-name" x="635" y="198" text-anchor="middle">Gateway node</text>
+        <text class="d-sub" x="635" y="220" text-anchor="middle">store-and-forward</text>
+
+        <rect class="d-box" x="790" y="168" width="180" height="72" rx="10"/>
+        <text class="d-name" x="880" y="198" text-anchor="middle">Operator</text>
+        <text class="d-sub" x="880" y="220" text-anchor="middle">cloud API on land</text>
+
+        <!-- subsea -->
+        <rect class="d-box" x="40" y="340" width="190" height="72" rx="10"/>
+        <text class="d-name" x="135" y="370" text-anchor="middle">Ships &amp; subs</text>
+        <text class="d-sub" x="135" y="392" text-anchor="middle">AIS · VHF · acoustic</text>
+
+        <rect class="d-box" x="540" y="340" width="190" height="72" rx="10"/>
+        <text class="d-name" x="635" y="370" text-anchor="middle">Seafloor node</text>
+        <text class="d-sub" x="635" y="392" text-anchor="middle">acoustic · cable (future)</text>
+
+        <!-- edges -->
+        <path class="d-edge" d="M135 96 V168" marker-start="url(#arr)" marker-end="url(#arr)"/>
+        <text class="d-sub" x="148" y="128">commands up</text>
+        <text class="d-sub" x="148" y="146">acks + telemetry down</text>
+        <path class="d-edge" d="M230 204 H290" marker-start="url(#arr)" marker-end="url(#arr)"/>
+        <path class="d-edge" d="M480 204 H540" marker-end="url(#arr)"/>
+        <path class="d-edge" d="M730 204 H790" marker-end="url(#arr)"/>
+        <text class="d-sub" x="760" y="160" text-anchor="middle">satellite</text>
+        <text class="d-sub" x="760" y="176" text-anchor="middle">backhaul</text>
+        <path class="d-edge" d="M135 340 V240" marker-start="url(#arr)" marker-end="url(#arr)"/>
+        <path class="d-edge" d="M635 240 V340" marker-start="url(#arr)" marker-end="url(#arr)"/>
+        <path class="d-edge" d="M730 376 H880 V240" marker-end="url(#arr)"/>
+        <text class="d-sub" x="805" y="366" text-anchor="middle">subsea cable</text>
+      </svg>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card"><h3>1 · Talk to the sky</h3><p>Omnidirectional UHF/VHF antennas catch every pass overhead. No pointing, no moving parts.</p></div>
+      <div class="card"><h3>2 · Hop across the surface</h3><p>Nodes relay to each other over line-of-sight radio, store-and-forward when out of range.</p></div>
+      <div class="card"><h3>3 · Reach land</h3><p>Gateways backhaul over existing satellite links today, and seafloor cable infrastructure in future.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="node">
+  <div class="wrap two">
+    <div>
+      <div class="label">The node</div>
+      <h2>Small, sealed, and dropped from the air.</h2>
+      <p class="section-lede">Built like a sonobuoy: a sealed hull with no exposed metal, a mast that deploys on splashdown, and a power budget measured in watts. Edge compute shrinks data on board so only what matters crosses the link.</p>
+      <div class="pill-row">
+        <span class="pill">Satellite TT&amp;C</span>
+        <span class="pill">Ship repeater</span>
+        <span class="pill">AIS &amp; maritime awareness</span>
+        <span class="pill">Spectrum monitoring</span>
+        <span class="pill">Ocean &amp; weather data</span>
+        <span class="pill">Subsea relay</span>
+      </div>
+    </div>
+    <table class="spec">
+      <tr><th>Radio</th><td>Software-defined radio, UHF 400–450 MHz and VHF 144–148 MHz, omni antennas</td></tr>
+      <tr><th>Service</th><td>Commanding uplink, acks and telemetry downlink for LEO satellites</td></tr>
+      <tr><th>Compute</th><td>Low-power MCU always on; NVIDIA Jetson-class module wakes for passes and on-board AI</td></tr>
+      <tr><th>Power</th><td>Solar + wave harvesting into LiFePO4 storage; duty-cycled to a few watts average</td></tr>
+      <tr><th>Hull</th><td>Sealed composite / HDPE, titanium hardware, dry-nitrogen fill, conformal-coated electronics</td></tr>
+      <tr><th>Deployment</th><td>Air-drop with drogue chute and self-righting ballast, or vessel launch</td></tr>
+      <tr><th>Backhaul</th><td>Surface mesh to a gateway; satellite backhaul now, seafloor links later</td></tr>
+      <tr><th>Compliance</th><td>NDAA §889 clean bill of materials, export-classified, encrypted end-to-end</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="label">Roadmap</div>
+    <h2>Each phase is gated by a result at sea.</h2>
+    <p class="section-lede">We move to the next phase only when the current one proves itself in the water.</p>
+    <div class="road">
+      <div class="phase now">
+        <div class="when">Now</div>
+        <h3>0 · Desk &amp; pond</h3>
+        <ul><li>Land SDR station decoding real satellites</li><li>Sealed float on a pond</li><li>30-day power and humidity log</li></ul>
+        <div class="gate"><b>Gate:</b> 30 days alive and dry inside</div>
+      </div>
+      <div class="phase">
+        <div class="when">2027</div>
+        <h3>1 · Coastal buoy</h3>
+        <ul><li>Moored near shore</li><li>Solar + battery, edge compute</li><li>First satellite pass decoded at sea</li></ul>
+        <div class="gate"><b>Gate:</b> passes decoded at sea, reliably</div>
+      </div>
+      <div class="phase">
+        <div class="when">2028</div>
+        <h3>2 · Fleet of five</h3>
+        <ul><li>Drifting surface mesh</li><li>Air-drop trials</li><li>First paying passes</li></ul>
+        <div class="gate"><b>Gate:</b> paying pilot customer</div>
+      </div>
+      <div class="phase">
+        <div class="when">2029+</div>
+        <h3>3 · Ocean pilot</h3>
+        <ul><li>20–50 nodes with gateways</li><li>Licensed commercial service</li><li>Government and operator pilots</li></ul>
+        <div class="gate"><b>Goal:</b> persistent coverage over a target ocean region</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label">Get involved</div>
+    <h2>Building in the open. Talk to us.</h2>
+    <p class="section-lede">We are looking for satellite operators with ocean coverage gaps, maritime and defense users, ocean researchers, and engineers who like hard problems in salt water.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:hello@pointnemo.example?subject=Point%20Nemo">Email the founder</a>
+      <a class="btn ghost" href="../WebPortfolioV2/Home.html">About the founder</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Point Nemo. Early-stage concept; specifications are design targets.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('themeBtn');
+    try { var saved = localStorage.getItem('nemo-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+    btn.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('nemo-theme', next); } catch (e) {}
+    });
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
