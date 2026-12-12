@@ -232,7 +232,7 @@
                         <li><a href="https://www.linkedin.com/in/darshan-p-kumar" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>linkedin.com/in/darshan-p-kumar</a></li>
                         <li><a href="https://github.com/DarshanKumar2004" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>github.com/DarshanKumar2004</a></li>
                     </ul>
-                    <form class="card contact-form" id="contactForm">
+                    <form class="card contact-form" id="contactForm" method="POST">
                         <label for="name">Name</label>
                         <input type="text" id="name" name="name" autocomplete="name" required>
                         <label for="email">Your email</label>
@@ -240,6 +240,10 @@
                         <label for="message">Message</label>
                         <textarea id="message" name="message" rows="5" required></textarea>
                         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <input type="hidden" name="_subject" value="New message from your portfolio site">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_next" value="https://darshankumar2004.github.io/WebPortfolioV2/Home.html?sent=1#contact">
                         <button type="submit" class="btn primary"><i class="fa-solid fa-paper-plane"></i>Send message</button>
                         <p class="form-note" id="formStatus" role="status">I'll get your message by email and reply to the address you give.</p>
                     </form>
@@ -260,38 +264,17 @@
 
     <script src="site.js"></script>
     <script>
-        // Messages go to me through FormSubmit, so my address never appears on the page.
-        const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + ['kumardarshan425', 'gmail.com'].join('@');
+        // Messages go to me through FormSubmit. The address is put together only when someone
+        // sends, so it never sits in the page for scrapers to find.
         const form = document.getElementById('contactForm');
         const status = document.getElementById('formStatus');
-        form.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const button = form.querySelector('button[type=submit]');
-            button.disabled = true;
+        form.addEventListener('submit', function () {
+            form.action = 'https://formsubmit.co/' + ['kumardarshan425', 'gmail.com'].join('@');
             status.textContent = 'Sending...';
-            try {
-                const res = await fetch(FORM_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify({
-                        name: form.elements.name.value.trim(),
-                        email: form.elements.email.value.trim(),
-                        message: form.elements.message.value.trim(),
-                        _honey: form.elements._honey.value,
-                        _subject: 'Portfolio message from ' + form.elements.name.value.trim(),
-                        _template: 'table'
-                    })
-                });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'failed');
-                form.reset();
-                status.textContent = 'Thanks! Your message is on its way.';
-            } catch (err) {
-                status.textContent = "Sorry, that didn't send. Please try again in a bit, or reach me on LinkedIn.";
-            } finally {
-                button.disabled = false;
-            }
         });
+        if (new URLSearchParams(location.search).get('sent') === '1') {
+            status.textContent = 'Thanks! Your message is on its way.';
+        }
     </script>
 </body>
 </html>
