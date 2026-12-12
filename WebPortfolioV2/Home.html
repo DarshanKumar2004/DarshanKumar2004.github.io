@@ -1,253 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- meta tags for search engine description -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darshan Kumar | Software Engineer</title>
+    <meta name="description" content="Darshan Kumar: software engineer at METECS, a NASA contractor supporting Johnson Space Center. Projects in RF, ground stations, embedded systems, games and automated engineering content.">
+    <meta property="og:title" content="Darshan Kumar | Software Engineer">
+    <meta property="og:description" content="RF, ground stations, embedded systems, space software, and a few side projects.">
+    <meta property="og:image" content="https://darshankumar2004.github.io/WebPortfolioV2/PhotosAndVideos/ProfilePic.jpg">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#8a4f4f">
 
-    <!-- Page title -->
-    <title>Portfolio Home</title>
-
-    <!-- Link to Home.css -->
-    <link rel="stylesheet" href="Home.css">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="PhotosAndVideos/favicon.png" id="favicon">
-
-    <!-- Fonts -->
+    <link rel="icon" type="image/png" href="PhotosAndVideos/favicon.png" id="favicon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-
-    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- NAVBAR -->
-    <nav>
-        <div class="left">
-            <a href="/WebPortfolioV2/Home.html">
-                <span>Home</span>
-            </a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-            <a href="/WebPortfolioV2/Portfolio.html">
-                <span>Portfolio</span>
+    <header class="site-nav">
+        <div class="container">
+            <a class="brand" href="Home.html">
+                <img src="PhotosAndVideos/ProfilePic.jpg" alt="">
+                <span>Darshan Kumar</span>
             </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Home.html" aria-current="page"><span>Home</span></a></li>
+                <li><a href="Portfolio.html"><span>Projects</span></a></li>
+                <li><a href="#skills"><span>Skills</span></a></li>
+                <li><a href="#education"><span>Education</span></a></li>
+                <li><button id="themeToggle" type="button" aria-pressed="false"><i class="fa-solid fa-moon"></i><span>Dark mode</span></button></li>
+                <li><a class="nav-cta" href="#contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a></li>
+            </ul>
         </div>
+    </header>
 
-        <div class="right">
-            <a onclick="darkMode(); toggleIcon(darkModeID);">
-                <i id="darkModeID" class="fa-solid fa-toggle-off"></i>
-                <span>Dark Mode</span>
-            </a>
-
-            <a href="https://github.com/DarshanKumar2004" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github"></i>
-                <span>Github</span>
-            </a>
-
-            <a href="https://linkedin.com/in/darshan-p-kumar" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-linkedin"></i>
-                <span>Linkedin</span>
-            </a>
-
-            <a href="mailto:[removed]">
-                <i class="fa-solid fa-envelope"></i>
-                <span>Email</span>
-            </a>
-        </div>
-    </nav>
-
-    <main>
-        <!-- Section 1: Hero -->
-        <section class="hero-section">
-            <div class="text">
-                <h2>Hi, I'm Darshan 👋</h2>
-                <p>Hello World! I'm a Software Engineer at METECS, a NASA contractor supporting NASA's Johnson Space Center.
-                    I recently graduated from the University of Louisiana at Lafayette with a B.S. in Computer Science.
-                    This website hosts my portfolio, where I share personal and professional projects I've worked on over the years —
-                    from custom battery packs and weather balloon transceivers to satellite research software.
-                </p>
-
-                <div class="link">
-                    <a href="#skills">
-                        <i class="fa-solid fa-code"></i>
-                        <span>Skills</span>
-                    </a>
-
-                    <a href="#education">
-                        <i class="fa-solid fa-pen"></i>
-                        <span>Education</span>
-                    </a>
-
-                    <a href="#contact">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span>Contact</span>
-                    </a>
-                </div>
-            </div>
-            <div class="headshot">
-                <img src="PhotosAndVideos/ProfilePic.jpg" alt="Darshan Kumar headshot">
-            </div>
-
-        </section>
-
-        <!-- Section 2: Skills -->
-        <section id="skills" class="skills-section">
-            <h2>Skills</h2>
-            <div class="text">
-                I learned project management skills early on in my career with FIRST Robotics. At the age of 13, I began programming
-                and wrote C++ for my robotics team and created my first website. Through my FIRST experience, I also gained many hands-on
-                electrical skills. In college I joined a student research organization that developed low-orbit cube
-                satellites. I worked on the patented ground-station network that is responsible for signal transmission and reception
-                from our array of satellites. I am currently the Project Manager of this project and got it off of the ground from scratch.
-            </div>
-            <div class="cells">
-                <div class="cell">
-                    <img src="PhotosAndVideos/HtmlLogo.webp" alt="HTML Logo: ">
-                    <span>HTML</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/CssLogo.webp" alt="CSS Logo: ">
-                    <span>CSS</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/JavascriptLogo.webp" alt="JS Logo: ">
-                    <span>JavaScript</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/CppLogo.webp" alt="C++ Logo: ">
-                    <span>C++</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/C.webp" alt="C Logo: ">
-                    <span>C</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/Java.webp" alt="Java Logo: " class="JavaLogo">
-                    <span>Java</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/Arduino.webp" alt="Arduino Logo: ">
-                    <span>Arduino</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/MIPS.webp" alt="MIPS Logo: ">
-                    <span>MIPS Assembly</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/AVR-Logo.webp" alt="AVR Logo: ">
-                    <span>AVR Assembly</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/Python.webp" alt="Python Logo: ">
-                    <span>Python</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/LaTeX-Logo.webp" alt="LaTeX Logo: ">
-                    <span>LaTeX</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/ProjectManagement.webp" alt="Project Management Logo: " class="ProjectManagementLogo">
-                    <span>Project Management</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/Electronics.webp" alt="Electronics Logo: ">
-                    <span>Electronics Troubleshooting</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/GitLogo.png" alt="Git Logo: ">
-                    <span>Git</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/LinuxLogo.png" alt="Linux Logo: ">
-                    <span>Linux</span>
-                </div>
-
-                <div class="cell">
-                    <img src="PhotosAndVideos/TrickLogo.png" alt="NASA TRICK Logo: " class="TrickLogo">
-                    <span>NASA TRICK</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 3: education -->
-        <section id="education" class="education-section">
-            <h2>Education</h2>
-
-            <div class="group">
-                <div class="person-details">
-                    <img src="PhotosAndVideos/ULL-Logo.webp" alt="ULL Logo">
-                    <p class="bold">University of Louisiana at Lafayette</p>
-                    <p>B.S. Computer Science — 2023-2026</p>
-
-                    <img src="PhotosAndVideos/PMI-Logo.webp" alt="PMI Logo" class="PMI-Logo">
-                    <p class="bold">Project Management Institute</p>
-                    <p>PMP Certified</p>
-                    <p>(Pending)</p>
-                </div>
-                <div class="content">
-                    <div class="OrgPhotos">
-                        <img src="PhotosAndVideos/3616Logo.webp" alt="3616 Logo">
-                        <img src="PhotosAndVideos/OperationSpark.webp" alt="Operation Spark Logo" class="OP-Logo">
-                        <img src="PhotosAndVideos/CAPE-Logo.webp" alt="CAPE Logo">
-                        <img src="PhotosAndVideos/IEEE-Logo.webp" alt="IEEE Logo">
-                        <img src="PhotosAndVideos/PMI-Logo.webp" alt="PMI Logo" class="PMI-Logo">
-                    </div>
-                    With good planning and time management, I graduated from ULL in 3 years with a B.S. in Computer Science
-                    concentrated in Computer Engineering along with a Mathematics Minor. These experiences gave me strong electrical
-                    and computer programming foundations. I am planning to pursue a Master's at Rice University and plan to obtain my PMP from the Project Management Institute.
-                    My Master's degrees will be in Computer Engineering and my PMP will certify me as a professional Project Manager.
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 4: Contact -->
-        <section id="contact" class="contact-section">
-            <h2>Contact</h2>
-
-            <div class="group">
+    <main id="main">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container">
                 <div class="text">
-                    [removed]<br>
-                    [removed]<br>
+                    <span class="eyebrow">Hello World!</span>
+                    <h1>Hi, I'm Darshan <span class="wave">👋</span></h1>
+                    <p class="tagline">
+                        I'm a software engineer at METECS, a NASA contractor supporting NASA's Johnson Space Center.
+                        I like building things that talk to each other: satellite ground stations, radios, embedded
+                        boards, and lately a mobile game and an automated video pipeline.
+                    </p>
+                    <ul class="chips">
+                        <li class="chip"><i class="fa-solid fa-satellite-dish"></i>RF &amp; ground stations</li>
+                        <li class="chip"><i class="fa-solid fa-rocket"></i>Space &amp; simulation software</li>
+                        <li class="chip"><i class="fa-solid fa-microchip"></i>Embedded &amp; PCB design</li>
+                        <li class="chip"><i class="fa-solid fa-graduation-cap"></i>B.S. Computer Science, UL Lafayette</li>
+                    </ul>
+                    <div class="btn-row">
+                        <a class="btn primary" href="Portfolio.html"><i class="fa-solid fa-folder-open"></i>See my projects</a>
+                        <a class="btn" href="#contact"><i class="fa-solid fa-paper-plane"></i>Get in touch</a>
+                    </div>
                 </div>
-
-                <div class="logo">
-                    <img src="PhotosAndVideos/Logo2.png" alt="Personal Logo">
+                <div class="headshot">
+                    <img src="PhotosAndVideos/ProfilePic.jpg" alt="Darshan Kumar headshot">
                 </div>
+            </div>
+        </section>
 
-                <form>
-                    <label for="name">Name</label>
-                    <input type="text" id="name">
+        <!-- NOW -->
+        <section id="now">
+            <div class="container">
+                <span class="eyebrow">Right now</span>
+                <h2 class="section-title">What I'm working on</h2>
+                <p class="section-lead">A quick look at where my time goes these days.</p>
+                <div class="grid cols-3">
+                    <article class="card now-card reveal">
+                        <div class="icon"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <h3>Software engineer at METECS</h3>
+                        <p>Building software at METECS, a NASA contractor supporting Johnson Space Center in Houston.</p>
+                    </article>
+                    <article class="card now-card reveal">
+                        <div class="icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3>Grad school at Rice</h3>
+                        <p>Applying to Rice University's Master of Electrical and Computer Engineering (MECE) program.</p>
+                    </article>
+                    <article class="card now-card reveal">
+                        <div class="icon"><i class="fa-solid fa-film"></i></div>
+                        <h3>Automated engineering shorts</h3>
+                        <p>A Python pipeline that animates, voices and schedules short videos explaining how everyday tech works.</p>
+                        <a class="more" href="Portfolio.html#shorts">See the project <i class="fa-solid fa-arrow-right"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                    <label for="email">Email</label>
-                    <input type="text" id="email">
+        <!-- FEATURED PROJECTS -->
+        <section id="featured">
+            <div class="container">
+                <span class="eyebrow">Featured</span>
+                <h2 class="section-title">Recent projects</h2>
+                <p class="section-lead">From a mochi donut game to a satellite ground station. The full list lives on the projects page.</p>
+                <div class="grid cols-3">
+                    <article class="card project-card reveal">
+                        <div class="media contain"><span class="badge">New</span><img src="PhotosAndVideos/Domochi-Feature.webp" alt="domochi: the mochi donut game"></div>
+                        <div class="body">
+                            <h3>domochi: the mochi donut game</h3>
+                            <p>A time-management game for a friend's mochi donut trailer in Lafayette. Fry, glaze, top and serve, right in your browser.</p>
+                            <div class="card-links">
+                                <a href="https://darshankumar2004.github.io/domochi/" target="_blank" rel="noopener"><i class="fa-solid fa-gamepad"></i>Play it</a>
+                                <a href="Portfolio.html#domochi">Details <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card project-card reveal">
+                        <div class="media"><img src="PhotosAndVideos/RocketLaunch.jpg" alt="Rocket launch supported by the CAPE ground station"></div>
+                        <div class="body">
+                            <h3>CAPE ground station radio</h3>
+                            <p>A custom UHF/VHF radio board on an ESP32, used to talk to a payload during a live rocket launch.</p>
+                            <div class="card-links"><a href="Portfolio.html#cape">Details <i class="fa-solid fa-arrow-right"></i></a></div>
+                        </div>
+                    </article>
+                    <article class="card project-card reveal">
+                        <div class="media"><span class="badge">New</span><span class="placeholder"><i class="fa-solid fa-store"></i></span></div>
+                        <div class="body">
+                            <h3>Point Nemo online store</h3>
+                            <p>A dropshipping store I built and ran end to end: storefront, product research, suppliers and TikTok marketing.</p>
+                            <div class="card-links"><a href="Portfolio.html#pointnemo">Details <i class="fa-solid fa-arrow-right"></i></a></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="btn-row" style="margin-top: 28px;">
+                    <a class="btn" href="Portfolio.html#projects">All projects <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
 
-                    <label for="message">Message</label>
-                    <textarea id="message" cols="30" rows="10"></textarea>
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+                <span class="eyebrow">Skills</span>
+                <h2 class="section-title">What I work with</h2>
+                <p class="section-lead">
+                    I learned project management early with FIRST Robotics. At 13 I started programming, writing C++ for my
+                    robotics team and building my first website, and FIRST also gave me a lot of hands-on electrical experience.
+                    In college I joined a student research group that builds low-orbit CubeSats, where I worked on the patented
+                    ground-station network that sends and receives signals from our satellites, and served as its Project Manager,
+                    getting it off the ground from scratch.
+                </p>
+                <div class="skill-groups">
+                    <div class="card skill-group reveal">
+                        <h3><i class="fa-solid fa-code"></i>Languages</h3>
+                        <ul class="skill-list">
+                            <li class="skill"><img src="PhotosAndVideos/C.webp" alt="">C</li>
+                            <li class="skill"><img src="PhotosAndVideos/CppLogo.webp" alt="">C++</li>
+                            <li class="skill"><img src="PhotosAndVideos/Python.webp" alt="">Python</li>
+                            <li class="skill"><img src="PhotosAndVideos/Java.webp" alt="">Java</li>
+                            <li class="skill"><img src="PhotosAndVideos/JavascriptLogo.webp" alt="">JavaScript</li>
+                            <li class="skill"><img src="PhotosAndVideos/HtmlLogo.webp" alt="">HTML</li>
+                            <li class="skill"><img src="PhotosAndVideos/CssLogo.webp" alt="">CSS</li>
+                        </ul>
+                    </div>
+                    <div class="card skill-group reveal">
+                        <h3><i class="fa-solid fa-microchip"></i>Hardware &amp; low level</h3>
+                        <ul class="skill-list">
+                            <li class="skill"><img src="PhotosAndVideos/Arduino.webp" alt="">Arduino</li>
+                            <li class="skill"><img src="PhotosAndVideos/MIPS.webp" alt="">MIPS Assembly</li>
+                            <li class="skill"><img src="PhotosAndVideos/AVR-Logo.webp" alt="">AVR Assembly</li>
+                            <li class="skill"><img src="PhotosAndVideos/Electronics.webp" alt="">Electronics troubleshooting</li>
+                        </ul>
+                    </div>
+                    <div class="card skill-group reveal">
+                        <h3><i class="fa-solid fa-screwdriver-wrench"></i>Tools &amp; practice</h3>
+                        <ul class="skill-list">
+                            <li class="skill"><img src="PhotosAndVideos/GitLogo.png" alt="">Git</li>
+                            <li class="skill"><img src="PhotosAndVideos/LinuxLogo.png" alt="">Linux</li>
+                            <li class="skill"><img src="PhotosAndVideos/TrickLogo.png" alt="">NASA TRICK</li>
+                            <li class="skill"><img src="PhotosAndVideos/LaTeX-Logo.webp" alt="">LaTeX</li>
+                            <li class="skill"><img src="PhotosAndVideos/ProjectManagement.webp" alt="" class="invert-dark">Project management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                    <button type="submit">Send Message</button>
-                </form>
+        <!-- EDUCATION -->
+        <section id="education">
+            <div class="container">
+                <span class="eyebrow">Education</span>
+                <h2 class="section-title">Where I learned</h2>
+                <div class="card edu reveal">
+                    <div class="school">
+                        <img src="PhotosAndVideos/ULL-Logo.webp" alt="University of Louisiana at Lafayette logo">
+                        <p class="name">University of Louisiana at Lafayette</p>
+                        <p class="degree">B.S. Computer Science, 2023 to 2026</p>
+                    </div>
+                    <div>
+                        <div class="org-logos">
+                            <img src="PhotosAndVideos/3616Logo.webp" alt="FRC Team 3616 logo">
+                            <img src="PhotosAndVideos/OperationSpark.webp" alt="Operation Spark logo">
+                            <img src="PhotosAndVideos/CAPE-Logo.webp" alt="CAPE logo">
+                            <img src="PhotosAndVideos/IEEE-Logo.webp" alt="IEEE logo">
+                        </div>
+                        <p>
+                            With good planning and time management, I graduated from UL Lafayette in 3 years with a B.S. in
+                            Computer Science concentrated in Computer Engineering, along with a Mathematics minor. Those years
+                            gave me strong electrical and programming foundations. Next, I'm applying to Rice University's
+                            Master of Electrical and Computer Engineering program.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="container">
+                <span class="eyebrow">Contact</span>
+                <h2 class="section-title">Let's talk</h2>
+                <p class="section-lead">Questions about a project, an opportunity, or just want to say hi? Reach out.</p>
+                <div class="contact-grid">
+                    <ul class="contact-list">
+                        <li><a href="mailto:[removed]"><i class="fa-solid fa-envelope"></i>[removed]</a></li>
+                        <li><a href="tel:[removed]"><i class="fa-solid fa-phone"></i>[removed]</a></li>
+                        <li><a href="https://linkedin.com/in/darshan-p-kumar" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>linkedin.com/in/darshan-p-kumar</a></li>
+                        <li><a href="https://github.com/DarshanKumar2004" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>github.com/DarshanKumar2004</a></li>
+                    </ul>
+                    <form class="card contact-form" id="contactForm">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required>
+                        <label for="email">Your email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <button type="submit" class="btn primary"><i class="fa-solid fa-paper-plane"></i>Send message</button>
+                        <p class="form-note">This opens your email app with the message filled in.</p>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
+
+    <footer>
+        <div class="container">
+            <span>&copy; <span id="year">2026</span> Darshan Kumar</span>
+            <div class="socials">
+                <a href="https://github.com/DarshanKumar2004" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com/in/darshan-p-kumar" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="mailto:[removed]" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="site.js"></script>
+    <script>
+        // The site is static, so the form hands the message to the visitor's email app.
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = this.elements.name.value.trim();
+            const from = this.elements.email.value.trim();
+            const msg = this.elements.message.value.trim();
+            const subject = encodeURIComponent('Portfolio message from ' + name);
+            const body = encodeURIComponent(msg + '\n\n' + name + '\n' + from);
+            window.location.href = 'mailto:[removed]?subject=' + subject + '&body=' + body;
+        });
+    </script>
 </body>
 </html>
-
-<script src="theme.js"></script>

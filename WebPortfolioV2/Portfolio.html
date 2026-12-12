@@ -1,377 +1,504 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- meta tags for search engine description -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Darshan Kumar</title>
+    <meta name="description" content="Projects by Darshan Kumar: a mochi donut game, an automated engineering video pipeline, an online store, a CubeSat ground station radio, and hardware and CAD work.">
+    <meta property="og:title" content="Projects | Darshan Kumar">
+    <meta property="og:description" content="Games, automation, ground stations, embedded hardware and CAD.">
+    <meta property="og:image" content="https://darshankumar2004.github.io/WebPortfolioV2/PhotosAndVideos/Domochi-Feature.webp">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#8a4f4f">
 
-    <!-- Page title -->
-    <title>Portfolio Home</title>
-
-    <!-- Link to Portfolio.css -->
-    <link rel="stylesheet" href="Portfolio.css">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="PhotosAndVideos/favicon.png" id="favicon">
-
-    <!-- Fonts -->
+    <link rel="icon" type="image/png" href="PhotosAndVideos/favicon.png" id="favicon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-
-    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- NAVBAR -->
-    <nav>
-        <div class="left">
-            <a href="/WebPortfolioV2/Home.html">
-                <span>Home</span>
-            </a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-            <a href="/WebPortfolioV2/Portfolio.html">
-                <span>Portfolio</span>
+    <header class="site-nav">
+        <div class="container">
+            <a class="brand" href="Home.html">
+                <img src="PhotosAndVideos/ProfilePic.jpg" alt="">
+                <span>Darshan Kumar</span>
             </a>
-
-            <a onclick="darkMode(); toggleIcon(darkModeID);">
-                <i id="darkModeID" class="fa-solid fa-toggle-off"></i>
-                <span>Dark Mode</span>
-            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Home.html"><span>Home</span></a></li>
+                <li><a href="Portfolio.html" aria-current="page"><span>Projects</span></a></li>
+                <li><a href="#highlights"><span>Highlights</span></a></li>
+                <li><a href="#publications"><span>Publications</span></a></li>
+                <li><button id="themeToggle" type="button" aria-pressed="false"><i class="fa-solid fa-moon"></i><span>Dark mode</span></button></li>
+                <li><a class="nav-cta" href="Home.html#contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a></li>
+            </ul>
         </div>
+    </header>
 
-        <div class="right">
-            <img src="PhotosAndVideos/Logo1.png" alt="Personal Logo">
-        </div>
-    </nav>
+    <main id="main">
+        <!-- PROJECTS -->
+        <section id="projects">
+            <div class="container">
+                <span class="eyebrow">Portfolio</span>
+                <h2 class="section-title">Projects</h2>
+                <p class="section-lead">Things I've designed, built and shipped. Pick a filter, or open any card for the full story.</p>
 
-    <main>
-        <!-- SECTION 1: WEBPAGE -->
-        <section class="webpage-section">
-            <h2>My Webpages</h2>
-
-            <div class="link">
-                <a href="../WebPortfolioV1/old-index.html">
-                    <i class="fa-solid fa-bookmark"></i>
-                    <span>My First Webpage</span>
-                </a>
-
-                <a href="Home.html">
-                    <i class="fa-solid fa-bookmark"></i>
-                    <span>My Second Webpage</span>
-                </a>
-
-                <a href="../index.html">
-                    <i class="fa-solid fa-bookmark"></i>
-                    <span>Current Webpage</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- SECTION 1.5: GALLERY -->
-        <section class="gallery-section">
-            <h2>Personal Highlights</h2>
-            <div class="gallery" id="highlightsGallery">
-                <div class="gallery-viewport">
-                    <div class="gallery-slides">
-                        <div class="gallery-slide active" data-ratio="1920 / 1081">
-                            <img src="PhotosAndVideos/Capital-Pic.PNG" alt="Presenting research at the Louisiana State Capitol">
-                        </div>
-                        <div class="gallery-slide crop-fit" data-ratio="9 / 8">
-                            <img src="PhotosAndVideos/SmallSat-pic.jpeg" alt="At the AIAA/USU Small Satellite Conference">
-                        </div>
-                        <div class="gallery-slide" data-ratio="1600 / 1065">
-                            <img src="PhotosAndVideos/URC-Pic.JPG" alt="Presenting ESG-Grid at UL Lafayette's Undergraduate Research Conference">
-                        </div>
-                        <div class="gallery-slide" data-ratio="3 / 2">
-                            <img src="PhotosAndVideos/URC-Award1.png" alt="URC award for ESG-Grid, 2nd place">
-                        </div>
-                        <div class="gallery-slide" data-ratio="3 / 2">
-                            <img src="PhotosAndVideos/URC-Award2.png" alt="URC award for ESG-Grid, 4th place">
-                        </div>
-                    </div>
-
-                    <button class="gallery-arrow prev" aria-label="Previous photo">&#10094;</button>
-                    <button class="gallery-arrow next" aria-label="Next photo">&#10095;</button>
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button>
+                    <button class="filter" type="button" data-filter="hardware" aria-pressed="false">Hardware &amp; CAD</button>
+                    <button class="filter" type="button" data-filter="space" aria-pressed="false">Space &amp; RF</button>
+                    <button class="filter" type="button" data-filter="business" aria-pressed="false">Business</button>
                 </div>
 
-                <div class="gallery-dots"></div>
+                <div class="grid cols-3" id="projectGrid">
 
-                <div class="gallery-caption-box">
-                    <p class="gallery-caption active">
-                        Posters at the Capitol &mdash; Spring 2026. Representing UL Lafayette's College of
-                        Engineering at the Louisiana State Capitol, hosted by the Louisiana Undergraduate
-                        Research Association (LaURA), presenting research on CAPE-Twiggs, CAPE-4, and
-                        ESG-Grid to state legislators &mdash; advocacy that helped secure $250,000 in
-                        funding for the program.
-                    </p>
-                    <p class="gallery-caption">
-                        AIAA/Utah State University Small Satellite Conference &mdash; Summer 2024. Attended
-                        the world's largest conference dedicated to small satellites in Logan, UT, picking
-                        up new knowledge and contacts that continue to support CAPE.
-                    </p>
-                    <p class="gallery-caption">
-                        UL Lafayette Undergraduate Research Conference (URC) &mdash; Spring 2026. Gave a
-                        live demo of ESG-Grid, including the hardware and the web dashboard.
-                    </p>
-                    <p class="gallery-caption">
-                        2nd place award at URC &mdash; one of two awards ESG-Grid earned out of 4
-                        competition categories, sponsored in part by CGI.
-                    </p>
-                    <p class="gallery-caption">4th place award at URC &mdash; one of two awards ESG-Grid earned out of 4
-                        competition categories, sponsored in part by CGI.</p>
-                </div>
-            </div>
-        </section>
+                    <!-- DOMOCHI -->
+                    <article class="card project-card reveal" data-cats="software business" id="domochi">
+                        <div class="media contain"><span class="badge">New</span><img src="PhotosAndVideos/Domochi-Feature.webp" alt="domochi: the mochi donut game" loading="lazy"></div>
+                        <div class="body">
+                            <h3>domochi: the mochi donut game</h3>
+                            <p class="meta">Game &middot; 2026</p>
+                            <p>A time-management game made for a friend's mochi donut trailer in Lafayette, LA. Fry, glaze, top and serve before customers lose patience.</p>
+                            <ul class="tags"><li>TypeScript</li><li>Phaser</li><li>Vite</li><li>Android</li></ul>
+                            <div class="card-links">
+                                <a href="https://darshankumar2004.github.io/domochi/" target="_blank" rel="noopener"><i class="fa-solid fa-gamepad"></i>Play it</a>
+                                <button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-detail">
+                            <p>
+                                My friend Ethan runs Domochi, a mochi donut trailer in Lafayette, Louisiana. I built this game as
+                                free marketing for the business: players run the trailer, frying, glazing and topping mochi donuts
+                                to match each order before the customer gives up and walks away.
+                            </p>
+                            <ul class="points">
+                                <li>Built with Phaser 4 and TypeScript, bundled with Vite, and deployed automatically to GitHub Pages with GitHub Actions.</li>
+                                <li>Plays in the browser in portrait or landscape, on phone or desktop.</li>
+                                <li>Packaged as an Android app with Capacitor.</li>
+                                <li>Unit tests with Vitest and browser tests with Playwright.</li>
+                                <li>In-game feedback goes through a small Cloudflare Worker that emails me players' notes.</li>
+                            </ul>
+                            <div class="dialog-media tall">
+                                <img src="PhotosAndVideos/Domochi-Fry.webp" alt="Frying mochi donuts in domochi" loading="lazy">
+                                <img src="PhotosAndVideos/Domochi-Glaze.webp" alt="Glazing a donut in domochi" loading="lazy">
+                                <img src="PhotosAndVideos/Domochi-Phone.webp" alt="domochi running on a phone" loading="lazy">
+                            </div>
+                            <div class="card-links">
+                                <a href="https://darshankumar2004.github.io/domochi/" target="_blank" rel="noopener"><i class="fa-solid fa-gamepad"></i>Play domochi</a>
+                            </div>
+                        </div>
+                    </article>
 
-        <!-- SECTION 2: PROJECTS -->
-        <section class="projects-section">
-            <h2>Personal Projects:</h2>
-            <div class="project-tabs">
-                <button class="tab active" data-target="proj-battery">Battery Pack</button>
-                <button class="tab" data-target="proj-cape">CAPE ESG</button>
-                <button class="tab" data-target="proj-frc">FRC Bumpers</button>
-                <button class="tab" data-target="proj-chopper">Veggie Chopper</button>
-                <button class="tab" data-target="proj-patio">Patio Cover</button>
-            </div>
-            <div class="projects">
-                <div class="project active" id="proj-battery">
-                    <div class="batteryPacks">
-                        <span>SecurLock Battery Pack — Custom 3D-Printed Swappable Module</span>
-                        <p class="projectDescription">
-                            My family's motel operation ran into a supply problem with commercial SecurLock battery packs —
-                            single-use, non-rechargeable, $8–12 per unit, and perpetually backordered. Within a few hours of
-                            hearing about the issue, I had CAD prototypes designed and printing. I then mass-produced custom
-                            3D-printed modules that accept standard swappable rechargeable batteries. A second revision
-                            upgraded the shell material to a heat-resistant filament to prevent warping on outdoor locks in
-                            direct sunlight. Hundreds of units were produced and are actively deployed at motel properties today.
-                        </p>
-                        <div class="content">
-                            <img src="PhotosAndVideos/BatteryPacks.jpg" alt="Battery Pack CAD">
-                            <div class="videoWrapper">
-                                <a href="PhotosAndVideos/BatteryPacks.mp4" target="_blank">
-                                    <span>Video link</span>
-                                </a>
-                                <video autoplay muted>
+                    <!-- ENGINEERING SHORTS -->
+                    <article class="card project-card reveal" data-cats="software business" id="shorts">
+                        <div class="media"><span class="badge">New</span><img src="PhotosAndVideos/Shorts-01-phased-array.webp" alt="Cover of a short video about phased-array antennas" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Automated engineering shorts</h3>
+                            <p class="meta">Automation &middot; 2026</p>
+                            <p>A pipeline that animates, narrates and schedules short videos explaining how real tech works, like phased arrays, GPS and Starlink.</p>
+                            <ul class="tags"><li>Python</li><li>NumPy</li><li>OpenCV</li><li>FFmpeg</li><li>Open-source TTS</li></ul>
+                            <div class="card-links">
+                                <a href="https://www.tiktok.com/@dk.limit" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i>Watch on TikTok</a>
+                                <button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-detail">
+                            <p>
+                                I wanted a way to post engineering explainers without spending hours editing each one, so I
+                                engineered the whole process. Every frame is drawn in code, the narration comes from an
+                                open-source voice model, and finished videos are queued up to post on a schedule.
+                            </p>
+                            <ul class="points">
+                                <li>Animations rendered frame by frame in Python with NumPy, Pillow, OpenCV and Cairo, then encoded with FFmpeg.</li>
+                                <li>Narration from Kokoro, an open-source text-to-speech model, so the pipeline has no paid tools.</li>
+                                <li>Layouts keep text inside each platform's safe zones, clear of captions and buttons.</li>
+                                <li>70 videos rendered so far, posted on a schedule. Videos are labeled as AI-generated.</li>
+                            </ul>
+                            <div class="dialog-media tall">
+                                <video controls muted playsinline preload="none" poster="PhotosAndVideos/Shorts-01-phased-array.webp">
+                                    <source src="PhotosAndVideos/Shorts-PhasedArray.mp4" type="video/mp4">
+                                </video>
+                                <img src="PhotosAndVideos/Shorts-02-gps.webp" alt="Cover of a short video about GPS" loading="lazy">
+                                <img src="PhotosAndVideos/Shorts-03-starlink.webp" alt="Cover of a short video about Starlink" loading="lazy">
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- POINT NEMO -->
+                    <article class="card project-card reveal" data-cats="business" id="pointnemo">
+                        <div class="media"><span class="badge">New</span><span class="placeholder"><i class="fa-solid fa-store"></i></span></div>
+                        <div class="body">
+                            <h3>Point Nemo online store</h3>
+                            <p class="meta">E-commerce &middot; 2026</p>
+                            <p>A dropshipping store I built and ran end to end: the storefront, product research, suppliers and short-form video marketing.</p>
+                            <ul class="tags"><li>Wix</li><li>Base44</li><li>Dropshipping</li><li>TikTok marketing</li></ul>
+                            <div class="card-links">
+                                <button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-detail">
+                            <p>
+                                In fall 2026 I started Point Nemo, an online store, to learn e-commerce by doing it. I handled
+                                every part myself, from building the site to finding products and marketing them.
+                            </p>
+                            <ul class="points">
+                                <li>Built the storefront on Wix, with supporting pages built in Base44.</li>
+                                <li>Sourced and fulfilled products through a dropshipping supplier (TeemDrop).</li>
+                                <li>Marketed with short-form video on TikTok.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- BATTERY PACK -->
+                    <article class="card project-card reveal" data-cats="hardware" id="battery">
+                        <div class="media"><img src="PhotosAndVideos/BatteryPacks.jpg" alt="SecurLock battery pack CAD" loading="lazy"></div>
+                        <div class="body">
+                            <h3>SecurLock battery pack</h3>
+                            <p class="meta">Hardware &middot; CAD &middot; 3D printing</p>
+                            <p>A custom 3D-printed module that takes standard rechargeable batteries. Hundreds are in use at my family's motels.</p>
+                            <ul class="tags"><li>CAD</li><li>3D printing</li><li>Manufacturing</li></ul>
+                            <div class="card-links"><button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button></div>
+                        </div>
+                        <div class="project-detail">
+                            <p>
+                                My family's motel operation ran into a supply problem with commercial SecurLock battery packs:
+                                single-use, non-rechargeable, $8 to $12 per unit, and always backordered. Within a few hours of
+                                hearing about the issue, I had CAD prototypes designed and printing. I then mass-produced custom
+                                3D-printed modules that accept standard swappable rechargeable batteries. A second revision
+                                upgraded the shell to a heat-resistant filament to prevent warping on outdoor locks in direct
+                                sunlight. Hundreds of units were produced and are in use at motel properties today.
+                            </p>
+                            <div class="dialog-media">
+                                <img src="PhotosAndVideos/BatteryPacks.jpg" alt="Battery pack CAD" loading="lazy">
+                                <video controls muted playsinline preload="none" poster="PhotosAndVideos/BatteryPacks.jpg">
                                     <source src="PhotosAndVideos/BatteryPacks.mp4" type="video/mp4">
-                                    Your browser does not support the video tag.
                                 </video>
                             </div>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <div class="project" id="proj-cape">
-                    <div class="capeProject">
-                        <span>CAPE ESG Ground Station — UHF/VHF Radio PCB</span>
-                        <p class="projectDescription">
-                            As Project Manager for CAPE's cubesat ground station network, I designed and led the development
-                            of a custom dual-radio PCB (UHF &amp; VHF) that interfaces as a hat on top of an ESP32 microcontroller.
-                            The board was integrated into a deployable ground station housing and successfully used during a live rocket launch
-                            to demonstrate over-the-air communication with the payload.
-                        </p>
-                        <div class="capePhotos">
-                            <img src="PhotosAndVideos/RocketLaunch.jpg" alt="Rocket launch using CAPE ground station">
-                            <img src="PhotosAndVideos/CapeEsgPcb.png" alt="CAPE ESG PCB design">
-                            <img src="PhotosAndVideos/GroundStationHousing.png" alt="Ground station housing CAD">
-                            <img src="PhotosAndVideos/GroundStationAssembly.png" alt="Ground station full assembly CAD">
+                    <!-- CAPE -->
+                    <article class="card project-card reveal" data-cats="hardware space" id="cape">
+                        <div class="media"><img src="PhotosAndVideos/RocketLaunch.jpg" alt="Rocket launch supported by the CAPE ground station" loading="lazy"></div>
+                        <div class="body">
+                            <h3>CAPE ground station radio</h3>
+                            <p class="meta">PCB design &middot; RF &middot; CubeSats</p>
+                            <p>A dual UHF/VHF radio board on an ESP32, used to talk to a payload during a live rocket launch.</p>
+                            <ul class="tags"><li>PCB design</li><li>ESP32</li><li>UHF/VHF</li><li>Project management</li></ul>
+                            <div class="card-links"><button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button></div>
                         </div>
-                    </div>
-                </div>
+                        <div class="project-detail">
+                            <p>
+                                As Project Manager for CAPE's CubeSat ground station network, I designed and led the development
+                                of a custom dual-radio PCB (UHF and VHF) that sits as a hat on top of an ESP32 microcontroller.
+                                The board was integrated into a deployable ground station housing and used during a live rocket
+                                launch to demonstrate over-the-air communication with the payload.
+                            </p>
+                            <div class="dialog-media">
+                                <img src="PhotosAndVideos/RocketLaunch.jpg" alt="Rocket launch using the CAPE ground station" loading="lazy">
+                                <img src="PhotosAndVideos/CapeEsgPcb.png" alt="CAPE ground station PCB design" loading="lazy">
+                                <img src="PhotosAndVideos/GroundStationHousing.png" alt="Ground station housing CAD" loading="lazy">
+                                <img src="PhotosAndVideos/GroundStationAssembly.png" alt="Ground station full assembly CAD" loading="lazy">
+                            </div>
+                        </div>
+                    </article>
 
-                <div class="project" id="proj-frc">
-                    <div class="cadProject">
-                        <span>FRC Team 3616 — Chassis Bumpers (2023)</span>
-                        <p class="projectDescription">
-                            Designed the robot bumpers for FRC Team 3616's 2023 competition season. The bumpers
-                            wrap snugly around the full chassis perimeter with minimal rattle and use quick-release
-                            fasteners for fast swaps between matches.
-                        </p>
-                        <img src="PhotosAndVideos/Bumppers.jpg" alt="FRC Robot Bumpers">
-                    </div>
-                </div>
+                    <!-- FRC -->
+                    <article class="card project-card reveal" data-cats="hardware" id="frc">
+                        <div class="media"><img src="PhotosAndVideos/Bumppers.jpg" alt="FRC robot bumpers CAD" loading="lazy"></div>
+                        <div class="body">
+                            <h3>FRC Team 3616 bumpers</h3>
+                            <p class="meta">CAD &middot; 2023</p>
+                            <p>Robot bumpers for the 2023 season that fit the chassis tightly and swap fast between matches.</p>
+                            <ul class="tags"><li>CAD</li><li>Robotics</li></ul>
+                            <div class="card-links"><button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button></div>
+                        </div>
+                        <div class="project-detail">
+                            <p>
+                                Designed the robot bumpers for FRC Team 3616's 2023 competition season. The bumpers wrap snugly
+                                around the full chassis perimeter with minimal rattle and use quick-release fasteners for fast
+                                swaps between matches.
+                            </p>
+                            <div class="dialog-media"><img src="PhotosAndVideos/Bumppers.jpg" alt="FRC robot bumpers" loading="lazy"></div>
+                        </div>
+                    </article>
 
-                <div class="project" id="proj-chopper">
-                    <div class="cadProject">
-                        <span>Fruit &amp; Veggie Chopper — CAD Concept</span>
-                        <p class="projectDescription">
-                            A fun personal CAD concept for a multi-blade fruit and vegetable chopper.
-                        </p>
-                        <img src="PhotosAndVideos/VeggieChopper.jpg" alt="Veggie Chopper CAD">
-                    </div>
-                </div>
+                    <!-- PATIO -->
+                    <article class="card project-card reveal" data-cats="hardware" id="patio">
+                        <div class="media"><img src="PhotosAndVideos/Pattio.jpg" alt="Backyard patio cover CAD" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Backyard patio cover</h3>
+                            <p class="meta">CAD</p>
+                            <p>A patio cover design made for HOA approval. It was approved, built, and is in use today.</p>
+                            <ul class="tags"><li>CAD</li><li>Design for approval</li></ul>
+                            <div class="card-links"><button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button></div>
+                        </div>
+                        <div class="project-detail">
+                            <p>
+                                CAD design for a custom backyard patio cover created for HOA approval. The design was approved
+                                and the patio is now built and in use.
+                            </p>
+                            <div class="dialog-media"><img src="PhotosAndVideos/Pattio.jpg" alt="Backyard patio cover CAD" loading="lazy"></div>
+                        </div>
+                    </article>
 
-                <div class="project" id="proj-patio">
-                    <div class="cadProject">
-                        <span>Backyard Patio Cover — HOA Approval Design</span>
-                        <p class="projectDescription">
-                            CAD design for a custom backyard patio cover created for HOA approval. The design
-                            was approved and the patio is now built and in use.
+                    <!-- VEGGIE CHOPPER -->
+                    <article class="card project-card reveal" data-cats="hardware" id="chopper">
+                        <div class="media"><img src="PhotosAndVideos/VeggieChopper.jpg" alt="Fruit and veggie chopper CAD" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Fruit &amp; veggie chopper</h3>
+                            <p class="meta">CAD concept</p>
+                            <p>A fun personal CAD concept for a multi-blade fruit and vegetable chopper.</p>
+                            <ul class="tags"><li>CAD</li></ul>
+                            <div class="card-links"><button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button></div>
+                        </div>
+                        <div class="project-detail">
+                            <p>A fun personal CAD concept for a multi-blade fruit and vegetable chopper.</p>
+                            <div class="dialog-media"><img src="PhotosAndVideos/VeggieChopper.jpg" alt="Veggie chopper CAD" loading="lazy"></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- HIGHLIGHTS GALLERY -->
+        <section id="highlights">
+            <div class="container">
+                <span class="eyebrow">Highlights</span>
+                <h2 class="section-title">Moments I'm proud of</h2>
+                <div class="gallery" id="highlightsGallery">
+                    <div class="gallery-viewport">
+                        <div class="gallery-slides">
+                            <div class="gallery-slide active" data-ratio="1920 / 1081">
+                                <img src="PhotosAndVideos/Capital-Pic.PNG" alt="Presenting research at the Louisiana State Capitol">
+                            </div>
+                            <div class="gallery-slide crop-fit" data-ratio="9 / 8">
+                                <img src="PhotosAndVideos/SmallSat-pic.jpeg" alt="At the AIAA/USU Small Satellite Conference">
+                            </div>
+                            <div class="gallery-slide" data-ratio="1600 / 1065">
+                                <img src="PhotosAndVideos/URC-Pic.JPG" alt="Presenting ESG-Grid at UL Lafayette's Undergraduate Research Conference">
+                            </div>
+                            <div class="gallery-slide" data-ratio="3 / 2">
+                                <img src="PhotosAndVideos/URC-Award1.png" alt="URC award for ESG-Grid, 2nd place">
+                            </div>
+                            <div class="gallery-slide" data-ratio="3 / 2">
+                                <img src="PhotosAndVideos/URC-Award2.png" alt="URC award for ESG-Grid, 4th place">
+                            </div>
+                        </div>
+                        <button class="gallery-arrow prev" aria-label="Previous photo">&#10094;</button>
+                        <button class="gallery-arrow next" aria-label="Next photo">&#10095;</button>
+                    </div>
+                    <div class="gallery-dots"></div>
+                    <div class="gallery-caption-box" aria-live="polite">
+                        <p class="gallery-caption active">
+                            <strong>Posters at the Capitol, Spring 2026.</strong> Representing UL Lafayette's College of
+                            Engineering at the Louisiana State Capitol, hosted by the Louisiana Undergraduate Research
+                            Association (LaURA), presenting research on CAPE-Twiggs, CAPE-4 and ESG-Grid to state legislators.
+                            That advocacy helped secure $250,000 in funding for the program.
                         </p>
-                        <img src="PhotosAndVideos/Pattio.jpg" alt="Backyard Patio CAD">
+                        <p class="gallery-caption">
+                            <strong>AIAA/Utah State University Small Satellite Conference, Summer 2024.</strong> Attended the
+                            world's largest conference dedicated to small satellites in Logan, UT, picking up knowledge and
+                            contacts that continue to support CAPE.
+                        </p>
+                        <p class="gallery-caption">
+                            <strong>UL Lafayette Undergraduate Research Conference (URC), Spring 2026.</strong> Gave a live demo
+                            of ESG-Grid, including the hardware and the web dashboard.
+                        </p>
+                        <p class="gallery-caption">
+                            <strong>2nd place award at URC.</strong> One of two awards ESG-Grid earned out of 4 competition
+                            categories, sponsored in part by CGI.
+                        </p>
+                        <p class="gallery-caption">
+                            <strong>4th place award at URC.</strong> One of two awards ESG-Grid earned out of 4 competition
+                            categories, sponsored in part by CGI.
+                        </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 3: RESUME & PUBLICATIONS -->
-        <section class="docs-section">
-            <div class="project-tabs">
-                <button class="tab active" data-target="doc-resume">Resume</button>
-                <button class="tab" data-target="doc-publications">Publications</button>
-            </div>
-            <div class="docs">
-                <div class="doc active" id="doc-resume">
-                    <div class="text">
-                        <a href="Resume/DarshansResume.pdf" target="_blank">
-                            <h2>Resume</h2>
-                        </a>
+        <!-- PUBLICATIONS -->
+        <section id="publications">
+            <div class="container">
+                <span class="eyebrow">Writing</span>
+                <h2 class="section-title">Research &amp; reports</h2>
+                <div class="card doc-card reveal">
+                    <div class="doc-head">
+                        <h3>Senior project report</h3>
+                        <span class="pill-note">Pending publishing</span>
                     </div>
-                    <div class="PDF">
-                        <object data="Resume/DarshansResume.pdf" type="application/pdf">
-                        </object>
+                    <object data="Papers/HDC_Sr.Project_Report_Darshan_Kumar.pdf" type="application/pdf" aria-label="Senior project report PDF"></object>
+                    <div class="btn-row">
+                        <a class="btn" href="Papers/HDC_Sr.Project_Report_Darshan_Kumar.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i>Open the PDF</a>
                     </div>
                 </div>
-                <div class="doc" id="doc-publications">
-                    <div class="text">
-                        <a href="Papers/HDC_Sr.Project_Report_Darshan_Kumar.pdf" target="_blank">
-                            <h2>Research &amp; Reports</h2>
-                        </a>
-                        <span class="pending-note">(Pending Publishing)</span>
-                    </div>
-                    <div class="PDF">
-                        <object data="Papers/HDC_Sr.Project_Report_Darshan_Kumar.pdf" type="application/pdf">
-                        </object>
-                    </div>
+            </div>
+        </section>
+
+        <!-- WEBPAGE HISTORY -->
+        <section id="history">
+            <div class="container">
+                <span class="eyebrow">Behind the site</span>
+                <h2 class="section-title">Earlier versions of this site</h2>
+                <p class="section-lead">I've rebuilt this site a few times as I've learned. Here's where it started.</p>
+                <div class="webpage-links">
+                    <a class="btn" href="../WebPortfolioV1/old-index.html"><i class="fa-solid fa-clock-rotate-left"></i>My first webpage</a>
+                    <a class="btn" href="Home.html"><i class="fa-solid fa-house"></i>Current site</a>
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- One dialog, filled from whichever card was opened -->
+    <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+        <div class="dialog-head">
+            <h3 id="dialogTitle"></h3>
+            <button class="dialog-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="dialog-body" id="dialogBody"></div>
+    </dialog>
+
+    <footer>
+        <div class="container">
+            <span>&copy; <span id="year">2026</span> Darshan Kumar</span>
+            <div class="socials">
+                <a href="https://github.com/DarshanKumar2004" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com/in/darshan-p-kumar" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="mailto:[removed]" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="site.js"></script>
+    <script>
+        // FILTERS
+        (function () {
+            const buttons = document.querySelectorAll('.filter');
+            const cards = document.querySelectorAll('#projectGrid .project-card');
+            buttons.forEach(btn => btn.addEventListener('click', () => {
+                buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+                const f = btn.dataset.filter;
+                cards.forEach(card => {
+                    card.hidden = !(f === 'all' || card.dataset.cats.split(' ').includes(f));
+                });
+            }));
+        })();
+
+        // DETAIL DIALOG
+        (function () {
+            const dialog = document.getElementById('projectDialog');
+            const title = document.getElementById('dialogTitle');
+            const body = document.getElementById('dialogBody');
+
+            function open(card) {
+                title.textContent = card.querySelector('h3').textContent;
+                body.innerHTML = card.querySelector('.project-detail').innerHTML;
+                if (typeof dialog.showModal === 'function') dialog.showModal();
+                else dialog.setAttribute('open', '');
+                history.replaceState(null, '', '#' + card.id);
+            }
+            function close() {
+                body.querySelectorAll('video').forEach(v => v.pause());
+                if (dialog.open) dialog.close();
+                history.replaceState(null, '', location.pathname);
+            }
+
+            document.querySelectorAll('.open-detail').forEach(btn =>
+                btn.addEventListener('click', () => open(btn.closest('.project-card'))));
+            dialog.querySelector('.dialog-close').addEventListener('click', close);
+            dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
+            dialog.addEventListener('close', () => body.querySelectorAll('video').forEach(v => v.pause()));
+
+            // Open a card directly from a link like Portfolio.html#domochi
+            const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+            if (target && target.classList.contains('project-card')) {
+                target.scrollIntoView();
+                open(target);
+            }
+        })();
+
+        // GALLERY: auto-rotating carousel with arrows, dots, captions, and a
+        // backdrop gradient taken from each photo's own colors
+        (function () {
+            const gallery = document.getElementById('highlightsGallery');
+            if (!gallery) return;
+            const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
+            const captions = Array.from(gallery.querySelectorAll('.gallery-caption'));
+            const slidesBox = gallery.querySelector('.gallery-slides');
+            const dotsWrapper = gallery.querySelector('.gallery-dots');
+            const prevBtn = gallery.querySelector('.gallery-arrow.prev');
+            const nextBtn = gallery.querySelector('.gallery-arrow.next');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const intervalMs = 4000;
+            const pauseMs = 6000;
+            let current = Math.max(0, slides.findIndex(s => s.classList.contains('active')));
+            let timer = null, resumeTimeout = null;
+
+            function applyRatio(i) { slidesBox.style.setProperty('--slide-ratio', slides[i].dataset.ratio || '3 / 2'); }
+            applyRatio(current);
+
+            slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'dot' + (i === current ? ' active' : '');
+                dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+                dot.addEventListener('click', () => { goTo(i); pauseThenResume(); });
+                dotsWrapper.appendChild(dot);
+            });
+            const dots = Array.from(dotsWrapper.children);
+
+            function goTo(index) {
+                slides[current].classList.remove('active');
+                captions[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = (index + slides.length) % slides.length;
+                slides[current].classList.add('active');
+                captions[current].classList.add('active');
+                dots[current].classList.add('active');
+                applyRatio(current);
+            }
+            function start() { if (reduceMotion) return; stop(); timer = setInterval(() => goTo(current + 1), intervalMs); }
+            function stop() { clearInterval(timer); clearTimeout(resumeTimeout); timer = resumeTimeout = null; }
+            function pauseThenResume() { stop(); resumeTimeout = setTimeout(start, pauseMs); }
+
+            nextBtn.addEventListener('click', () => { goTo(current + 1); pauseThenResume(); });
+            prevBtn.addEventListener('click', () => { goTo(current - 1); pauseThenResume(); });
+            slidesBox.addEventListener('click', pauseThenResume);
+            gallery.addEventListener('mouseenter', stop);
+            gallery.addEventListener('mouseleave', start);
+            start();
+
+            function averageColor(img) {
+                try {
+                    const size = 24, canvas = document.createElement('canvas');
+                    canvas.width = canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, size, size);
+                    const d = ctx.getImageData(0, 0, size, size).data;
+                    let r = 0, g = 0, b = 0, n = 0;
+                    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+                    return { r: Math.round(r / n), g: Math.round(g / n), b: Math.round(b / n) };
+                } catch (e) { return null; }
+            }
+            function applyGradient(img) {
+                const c = averageColor(img);
+                if (!c) return;
+                img.style.background = `radial-gradient(circle, rgba(${c.r}, ${c.g}, ${c.b}, 0.9), rgba(${Math.round(c.r * .3)}, ${Math.round(c.g * .3)}, ${Math.round(c.b * .3)}, 1) 85%)`;
+            }
+            slides.forEach(slide => {
+                const img = slide.querySelector('img');
+                if (img.complete) applyGradient(img); else img.addEventListener('load', () => applyGradient(img));
+            });
+        })();
+    </script>
 </body>
 </html>
-
-<script src="theme.js"></script>
-<script>
-    document.querySelectorAll('.project-tabs .tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-            const tabRow = tab.closest('.project-tabs');
-            const panelsContainer = tabRow.nextElementSibling;
-            tabRow.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            panelsContainer.querySelectorAll(':scope > *').forEach(p => p.classList.remove('active'));
-            tab.classList.add('active');
-            document.getElementById(tab.dataset.target).classList.add('active');
-        });
-    });
-
-    // GALLERY: auto-rotating carousel with arrows, dots, a caption box, and
-    // a per-image gradient backdrop (computed from each photo's own colors)
-    (function () {
-        const gallery = document.getElementById('highlightsGallery');
-        if (!gallery) return;
-
-        const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
-        const captions = Array.from(gallery.querySelectorAll('.gallery-caption'));
-        const slidesBox = gallery.querySelector('.gallery-slides');
-        const dotsWrapper = gallery.querySelector('.gallery-dots');
-        const prevBtn = gallery.querySelector('.gallery-arrow.prev');
-        const nextBtn = gallery.querySelector('.gallery-arrow.next');
-        const intervalMs = 3000;
-        const pauseMs = 5000;
-        let current = slides.findIndex(s => s.classList.contains('active'));
-        if (current < 0) current = 0;
-        let timer = null;
-        let resumeTimeout = null;
-
-        // each slide carries its own photo's native aspect ratio, so the
-        // frame reshapes to match whichever image is active
-        function applyRatio(index) {
-            slidesBox.style.setProperty('--slide-ratio', slides[index].dataset.ratio || '3 / 2');
-        }
-        applyRatio(current);
-
-        slides.forEach((_, i) => {
-            const dot = document.createElement('button');
-            dot.className = 'dot' + (i === current ? ' active' : '');
-            dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
-            dot.addEventListener('click', () => { goTo(i); pauseThenResume(); });
-            dotsWrapper.appendChild(dot);
-        });
-        const dots = Array.from(dotsWrapper.children);
-
-        function goTo(index) {
-            slides[current].classList.remove('active');
-            captions[current].classList.remove('active');
-            dots[current].classList.remove('active');
-            current = (index + slides.length) % slides.length;
-            slides[current].classList.add('active');
-            captions[current].classList.add('active');
-            dots[current].classList.add('active');
-            applyRatio(current);
-        }
-
-        function next() { goTo(current + 1); }
-        function prev() { goTo(current - 1); }
-
-        function startAutoRotate() {
-            stopAutoRotate();
-            timer = setInterval(next, intervalMs);
-        }
-        function stopAutoRotate() {
-            if (timer) clearInterval(timer);
-            timer = null;
-            if (resumeTimeout) clearTimeout(resumeTimeout);
-            resumeTimeout = null;
-        }
-        // any manual interaction (arrows, dots, clicking the photo) pauses
-        // the rotation for a few seconds before it picks back up
-        function pauseThenResume() {
-            stopAutoRotate();
-            resumeTimeout = setTimeout(startAutoRotate, pauseMs);
-        }
-
-        nextBtn.addEventListener('click', () => { next(); pauseThenResume(); });
-        prevBtn.addEventListener('click', () => { prev(); pauseThenResume(); });
-        slidesBox.addEventListener('click', pauseThenResume);
-
-        startAutoRotate();
-
-        // Sample each photo's own pixels to build a matching radial gradient,
-        // so the letterbox space around a "contain"-fit image blends with it
-        // instead of showing flat black. Falls back to the CSS default
-        // gradient if the canvas can't be read (e.g. opened via file://).
-        function averageColor(img) {
-            try {
-                const size = 24;
-                const canvas = document.createElement('canvas');
-                canvas.width = size;
-                canvas.height = size;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, size, size);
-                const data = ctx.getImageData(0, 0, size, size).data;
-                let r = 0, g = 0, b = 0, count = 0;
-                for (let i = 0; i < data.length; i += 4) {
-                    r += data[i]; g += data[i + 1]; b += data[i + 2]; count++;
-                }
-                return { r: Math.round(r / count), g: Math.round(g / count), b: Math.round(b / count) };
-            } catch (e) {
-                return null; // canvas tainted (cross-origin / local file), skip
-            }
-        }
-
-        function applyGradient(img) {
-            const c = averageColor(img);
-            if (!c) return;
-            const light = `rgba(${c.r}, ${c.g}, ${c.b}, 0.9)`;
-            const dark = `rgba(${Math.round(c.r * 0.3)}, ${Math.round(c.g * 0.3)}, ${Math.round(c.b * 0.3)}, 1)`;
-            img.style.background = `radial-gradient(circle, ${light}, ${dark} 85%)`;
-        }
-
-        slides.forEach(slide => {
-            const img = slide.querySelector('img');
-            if (img.complete) applyGradient(img);
-            else img.addEventListener('load', () => applyGradient(img));
-        });
-    })();
-</script>
