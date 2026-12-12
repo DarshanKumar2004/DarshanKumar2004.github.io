@@ -336,3 +336,9 @@ footer .socials a:hover { color: var(--accent); border-color: var(--accent); }
     * { transition: none !important; animation: none !important; }
     .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- ADDITIONS ---------- */
+.nav-links a.nav-icon { padding: 8px 10px; font-size: 17px; }
+.skill i { width: 20px; text-align: center; color: var(--accent); }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-form button[disabled] { opacity: .6; cursor: wait; }
