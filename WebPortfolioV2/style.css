@@ -236,7 +236,7 @@ dialog.project-dialog::backdrop { background: rgba(10, 12, 14, .6); backdrop-fil
 .project-detail { display: none; }
 
 /* ---------- SKILLS ---------- */
-.skill-groups { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.skill-groups { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .skill-group { padding: 22px; }
 .skill-group h3 { font-size: 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
 .skill-group h3 i { color: var(--accent); }
