@@ -141,8 +141,8 @@
                         <div class="body">
                             <h3>Battery drain bench</h3>
                             <p class="meta">Embedded tool &middot; 2026</p>
-                            <p>Works out how long an ESP32, Arduino or sensor project will last on a battery, and shows what is draining it.</p>
-                            <ul class="tags"><li>JavaScript</li><li>ESP32</li><li>Arduino</li><li>Low power</li></ul>
+                            <p>A small firmware library that tracks which components are using the battery while a project runs, plus a web tool for planning battery life.</p>
+                            <ul class="tags"><li>C</li><li>C++</li><li>ESP32</li><li>Arduino</li><li>JavaScript</li></ul>
                             <div class="card-links">
                                 <a href="battery-drain-bench/" target="_blank" rel="noopener"><i class="fa-solid fa-battery-half"></i>Try it</a>
                                 <button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button>
@@ -155,11 +155,13 @@
                                 Pick a board, battery, regulator and sensors, and it ranks every drain and suggests what to change.
                             </p>
                             <ul class="points">
-                                <li>Covers 12 boards, 9 battery types, 5 regulator options and 8 common add-ons.</li>
+                                <li>Firmware library in C: add your components, switch them on and off, and read charge used, time on and hours left as JSON.</li>
+                                <li>Uses about 2 KB of code on an ESP32, with no heap or floating point, and keeps counting through deep sleep.</li>
+                                <li>The web tool covers 12 boards, 9 battery types, 5 regulator options and 8 common add-ons.</li>
                                 <li>Warns about supply voltage problems and batteries that can't deliver the peak current.</li>
                                 <li>Works backwards from a target life to a battery size or wake interval.</li>
                                 <li>Labels each figure as datasheet, measured or estimate.</li>
-                                <li>Also a JavaScript library and command line tool that others can install from GitHub.</li>
+                                <li>Installs from GitHub for Arduino, PlatformIO, ESP-IDF or CMake.</li>
                                 <li>Built with Claude, Anthropic's AI model.</li>
                             </ul>
                             <div class="card-links">
