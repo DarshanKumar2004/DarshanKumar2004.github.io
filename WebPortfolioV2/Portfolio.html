@@ -135,6 +135,40 @@
                         </div>
                     </article>
 
+                    <!-- BATTERY DRAIN BENCH -->
+                    <article class="card project-card reveal" data-cats="software hardware" id="battery-drain-bench">
+                        <div class="media"><span class="badge">New</span><img src="PhotosAndVideos/BatteryDrainBench.webp" alt="Battery drain bench showing a battery life of 23 days and a ranked list of what drains it" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Battery drain bench</h3>
+                            <p class="meta">Embedded tool &middot; 2026</p>
+                            <p>Works out how long an ESP32, Arduino or sensor project will last on a battery, and shows what is draining it.</p>
+                            <ul class="tags"><li>JavaScript</li><li>ESP32</li><li>Arduino</li><li>Low power</li></ul>
+                            <div class="card-links">
+                                <a href="battery-drain-bench/" target="_blank" rel="noopener"><i class="fa-solid fa-battery-half"></i>Try it</a>
+                                <button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-detail">
+                            <p>
+                                Sometimes the dev board around the chip drains a battery faster than the radio does. In the
+                                example this tool opens with, an ESP32 dev board uses 88% of the battery while it is asleep.
+                                Pick a board, battery, regulator and sensors, and it ranks every drain and suggests what to change.
+                            </p>
+                            <ul class="points">
+                                <li>Covers 12 boards, 9 battery types, 5 regulator options and 8 common add-ons.</li>
+                                <li>Warns about supply voltage problems and batteries that can't deliver the peak current.</li>
+                                <li>Works backwards from a target life to a battery size or wake interval.</li>
+                                <li>Labels each figure as datasheet, measured or estimate.</li>
+                                <li>Also a JavaScript library: import <code>estimate</code> from <code>battery-drain-bench.js</code>.</li>
+                                <li>Built with Claude, Anthropic's AI model.</li>
+                            </ul>
+                            <div class="card-links">
+                                <a href="battery-drain-bench/" target="_blank" rel="noopener"><i class="fa-solid fa-battery-half"></i>Open the tool</a>
+                                <a href="battery-drain-bench/battery-drain-bench.js" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i>Library file</a>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- POINT NEMO -->
                     <article class="card project-card reveal" data-cats="business" id="pointnemo">
                         <div class="media"><span class="badge">New</span><span class="placeholder"><i class="fa-solid fa-store"></i></span></div>
