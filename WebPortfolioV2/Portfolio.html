@@ -135,6 +135,41 @@
                         </div>
                     </article>
 
+                    <!-- PASS MARGIN -->
+                    <article class="card project-card reveal" data-cats="software space" id="pass-margin">
+                        <div class="media"><span class="badge">New</span><img src="PhotosAndVideos/PassMargin.webp" alt="Pass margin showing the seconds of a satellite pass when the signal is strong enough to decode" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Pass margin</h3>
+                            <p class="meta">Satellite radio tool &middot; 2026</p>
+                            <p>Shows how long a ground station can decode a satellite on each pass, and which upgrade would add the most time.</p>
+                            <ul class="tags"><li>JavaScript</li><li>RF link budgets</li><li>SGP4</li><li>CubeSats</li></ul>
+                            <div class="card-links">
+                                <a href="pass-margin/" target="_blank" rel="noopener"><i class="fa-solid fa-satellite-dish"></i>Try it</a>
+                                <button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-detail">
+                            <p>
+                                Pass predictors tell you when a satellite is overhead, but not whether you will hear it.
+                                This tool runs a link budget through every second of a pass, using your antenna, cable,
+                                receiver and local radio noise.
+                            </p>
+                            <ul class="points">
+                                <li>Works for a CubeSat that hasn't launched yet, from its altitude and inclination.</li>
+                                <li>Loads live orbits for satellites such as the ISS from CelesTrak, or takes a pasted two-line element set.</li>
+                                <li>Covers LoRa, FSK, PSK, packet radio and FM voice, including Doppler shift.</li>
+                                <li>Ranks changes, such as a preamp or a better antenna, by the extra time each one adds.</li>
+                                <li>The page and its calculation library are plain JavaScript with automated tests.</li>
+                                <li>Results are estimates and have not been compared with a recorded pass yet.</li>
+                                <li>Built with Claude, Anthropic's AI model.</li>
+                            </ul>
+                            <div class="card-links">
+                                <a href="pass-margin/" target="_blank" rel="noopener"><i class="fa-solid fa-satellite-dish"></i>Open the tool</a>
+                                <a href="https://github.com/DarshanKumar2004/pass-margin" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>Code on GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- BATTERY DRAIN BENCH -->
                     <article class="card project-card reveal" data-cats="software hardware" id="battery-drain-bench">
                         <div class="media"><span class="badge">New</span><img src="PhotosAndVideos/BatteryDrainBench.webp" alt="Battery drain bench showing a battery life of 23 days and a ranked list of what drains it" loading="lazy"></div>
