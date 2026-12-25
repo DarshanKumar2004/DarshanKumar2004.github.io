@@ -135,6 +135,41 @@
                         </div>
                     </article>
 
+                    <!-- NAME THAT SATELLITE -->
+                    <article class="card project-card reveal" data-cats="software space" id="name-that-satellite">
+                        <div class="media"><span class="badge">New</span><img src="PhotosAndVideos/NameThatSatellite.webp" alt="A simulated recording named as the satellite AO-91, with its drift in frequency traced over eight minutes" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Name that satellite</h3>
+                            <p class="meta">Satellite radio tool &middot; 2026</p>
+                            <p>Drop in a radio recording and it says which satellite is in it, from the way the signal's frequency drifts.</p>
+                            <ul class="tags"><li>JavaScript</li><li>Python</li><li>Signal processing</li><li>Doppler</li></ul>
+                            <div class="card-links">
+                                <a href="pass-margin/identify.html" target="_blank" rel="noopener"><i class="fa-solid fa-satellite"></i>Try it</a>
+                                <button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-detail">
+                            <p>
+                                After a launch, a CubeSat team often has a recording but can't tell which of the new
+                                objects sent it. Each one drifts in frequency in its own way as it passes, so this
+                                compares the recording with every satellite that was above the station.
+                            </p>
+                            <ul class="points">
+                                <li>Reads the start time and tuning from the file, so the only thing to enter is a place.</li>
+                                <li>Works on any kind of signal, because nothing is decoded.</li>
+                                <li>Says when a recording fits several satellites, or none of them.</li>
+                                <li>In 160 simulated passes with 1,491 satellites to choose from, the right one came first 146 times.</li>
+                                <li>Not tried on a recording from a real radio yet.</li>
+                                <li>Also a command and a Python library for ground stations. Recordings never leave the browser.</li>
+                                <li>Built with Claude, Anthropic's AI model.</li>
+                            </ul>
+                            <div class="card-links">
+                                <a href="pass-margin/identify.html" target="_blank" rel="noopener"><i class="fa-solid fa-satellite"></i>Open the tool</a>
+                                <a href="https://github.com/DarshanKumar2004/pass-margin/tree/main/python" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>Python library</a>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- PASS MARGIN -->
                     <article class="card project-card reveal" data-cats="software space" id="pass-margin">
                         <div class="media"><span class="badge">New</span><img src="PhotosAndVideos/PassMargin.webp" alt="Pass margin showing the seconds of a satellite pass when the signal is strong enough to decode" loading="lazy"></div>
