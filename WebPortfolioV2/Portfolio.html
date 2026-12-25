@@ -135,6 +135,40 @@
                         </div>
                     </article>
 
+                    <!-- FIX THAT ORBIT -->
+                    <article class="card project-card reveal" data-cats="software space" id="fix-that-orbit">
+                        <div class="media"><span class="badge">New</span><img src="PhotosAndVideos/FixThatOrbit.webp" alt="Two simulated recordings in which a satellite comes over later than its published orbit, with the corrected orbit traced over the signal" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Fix that orbit</h3>
+                            <p class="meta">Satellite radio tool &middot; 2026</p>
+                            <p>Drop in recordings of a satellite and get its orbit corrected, so the antenna points the right way on the next pass.</p>
+                            <ul class="tags"><li>JavaScript</li><li>Python</li><li>Orbit determination</li><li>Doppler</li></ul>
+                            <div class="card-links">
+                                <a href="pass-margin/refine.html" target="_blank" rel="noopener"><i class="fa-solid fa-satellite"></i>Try it</a>
+                                <button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-detail">
+                            <p>
+                                In the first days after a launch, published orbits can be minutes wrong, and an antenna that
+                                follows them points at empty sky. This moves the orbit until its Doppler shift fits what
+                                was heard, and gives back a corrected one to load.
+                            </p>
+                            <ul class="points">
+                                <li>Needs the recordings, the orbit so far and a place. The frequency is worked out too.</li>
+                                <li>Says how uncertain the corrected orbit is, and leaves out recordings that don't fit.</li>
+                                <li>In 60 simulated tests with two passes each, the corrected orbit was within 2 seconds a day later.</li>
+                                <li>Not tried on a recording from a real radio yet.</li>
+                                <li>Also a command and a Python library for ground stations. Recordings never leave the browser.</li>
+                                <li>Built with Claude, Anthropic's AI model.</li>
+                            </ul>
+                            <div class="card-links">
+                                <a href="pass-margin/refine.html" target="_blank" rel="noopener"><i class="fa-solid fa-satellite"></i>Open the tool</a>
+                                <a href="https://github.com/DarshanKumar2004/pass-margin/tree/main/python" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>Python library</a>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- NAME THAT SATELLITE -->
                     <article class="card project-card reveal" data-cats="software space" id="name-that-satellite">
                         <div class="media"><span class="badge">New</span><img src="PhotosAndVideos/NameThatSatellite.webp" alt="A simulated recording named as the satellite AO-91, with its drift in frequency traced over eight minutes" loading="lazy"></div>
