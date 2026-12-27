@@ -176,7 +176,7 @@
                         <div class="body">
                             <h3>Name that satellite</h3>
                             <p class="meta">Satellite radio tool &middot; 2026</p>
-                            <p>Drop in a radio recording and it says which satellite is in it, from the way the signal's frequency drifts.</p>
+                            <p>Drop in a radio recording and it says which satellite is in it, from the way the signal's frequency drifts, and reads the data it sent.</p>
                             <ul class="tags"><li>JavaScript</li><li>Python</li><li>Signal processing</li><li>Doppler</li></ul>
                             <div class="card-links">
                                 <a href="pass-margin/identify.html" target="_blank" rel="noopener"><i class="fa-solid fa-satellite"></i>Try it</a>
@@ -191,7 +191,8 @@
                             </p>
                             <ul class="points">
                                 <li>Reads the start time and tuning from the file, so the only thing to enter is a place.</li>
-                                <li>Works on any kind of signal, because nothing is decoded.</li>
+                                <li>Names any kind of signal, because naming needs no decoding.</li>
+                                <li>Reads the data frames too, finding the baud rate and format by itself. It read 198 frames from 44 real satellite recordings, CAPE-3 among them.</li>
                                 <li>One click sends the recording on to have its orbit corrected, or shows the satellite's next passes.</li>
                                 <li>Says when a recording fits several satellites, or none of them.</li>
                                 <li>In 160 simulated passes with 1,491 satellites to choose from, the right one came first 146 times.</li>
