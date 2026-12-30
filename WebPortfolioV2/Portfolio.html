@@ -142,7 +142,7 @@
                             <h3>Spot the fault</h3>
                             <p class="meta">Satellite telemetry tool &middot; 2026</p>
                             <p>Drop in the readings a satellite sent and it names the sensor that went wrong, with no limits to set, often while it still reads inside its usual range.</p>
-                            <ul class="tags"><li>JavaScript</li><li>Python</li><li>Anomaly detection</li><li>Telemetry</li></ul>
+                            <ul class="tags"><li>JavaScript</li><li>Python</li><li>C</li><li>Anomaly detection</li><li>Telemetry</li></ul>
                             <div class="card-links">
                                 <a href="pass-margin/watch.html" target="_blank" rel="noopener"><i class="fa-solid fa-satellite"></i>Try it</a>
                                 <button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button>
@@ -158,6 +158,7 @@
                                 <li>On real OPS-SAT data labelled by ESA it found 87% of the odd pieces with 2.4% false alarms, when it learned from pieces known to be good. With nobody saying what was good, it found 24%.</li>
                                 <li>On made-up CubeSats it found 449 of 480 faults, with a false alarm about once in 86 days.</li>
                                 <li>In the Python library, a ground station checks every pass it records by itself.</li>
+                                <li>New: it writes C code from the struct in your flight code, so the satellite can check itself between passes. For 12 readings that takes 3.9 KB of memory, and it repairs itself when radiation flips a bit. On made-up satellites it found 2,614 of 2,880 faults. It has not run on a flight computer yet.</li>
                                 <li>Built with Claude, Anthropic's AI model.</li>
                             </ul>
                             <div class="card-links">
