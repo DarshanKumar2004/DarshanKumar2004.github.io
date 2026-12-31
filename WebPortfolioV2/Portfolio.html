@@ -142,7 +142,7 @@
                             <h3>Spot the fault</h3>
                             <p class="meta">Satellite telemetry tool &middot; 2026</p>
                             <p>Drop in the readings a satellite sent and it names the sensor that went wrong, with no limits to set, often while it still reads inside its usual range.</p>
-                            <ul class="tags"><li>JavaScript</li><li>Python</li><li>C</li><li>Anomaly detection</li><li>Telemetry</li></ul>
+                            <ul class="tags"><li>JavaScript</li><li>Python</li><li>C</li><li>NASA cFS</li><li>Anomaly detection</li><li>Telemetry</li></ul>
                             <div class="card-links">
                                 <a href="pass-margin/watch.html" target="_blank" rel="noopener"><i class="fa-solid fa-satellite"></i>Try it</a>
                                 <button type="button" class="open-detail">Details <i class="fa-solid fa-arrow-right"></i></button>
@@ -159,6 +159,7 @@
                                 <li>On made-up CubeSats it found 449 of 480 faults, with a false alarm about once in 86 days.</li>
                                 <li>In the Python library, a ground station checks every pass it records by itself.</li>
                                 <li>New: it writes C code from the struct in your flight code, so the satellite can check itself between passes. For 12 readings that takes 3.9 KB of memory, and it repairs itself when radiation flips a bit. On made-up satellites it found 2,614 of 2,880 faults. It has not run on a flight computer yet.</li>
+                                <li>It also comes as an app for NASA's core Flight System (cFS), filled in by one command from a mission's own headers. It ran in cFS 7 on Linux with a made-up satellite.</li>
                                 <li>Built with Claude, Anthropic's AI model.</li>
                             </ul>
                             <div class="card-links">
